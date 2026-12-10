@@ -1,0 +1,43 @@
+@host = http://localhost:5054
+@email = demo@example.test
+@password = LocalDemo!2026
+@token = paste-token-from-login
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Login, then copy the returned token into @token
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Create an expense
+POST {{host}}/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2026-01-15T12:00:00Z",
+  "amount": 12.34,
+  "category": "Groceries",
+  "type": 2,
+  "notes": "Demo purchase"
+}
+
+### List my transactions
+GET {{host}}/api/transactions/mine
+Authorization: Bearer {{token}}
+
+### Sign out, then clear @token
+POST {{host}}/api/auth/logout
+Authorization: Bearer {{token}}

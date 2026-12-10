@@ -1,0 +1,12 @@
+.vs/
+.nuget/
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esults/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+.env
